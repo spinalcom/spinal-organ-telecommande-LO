@@ -74,8 +74,7 @@ class SpinalMain {
         const groupName = constants.Positions.groupe;
 
         const Positions = await utils.getPositions(contextName, categoryName, groupName); 
-        //const testList = Positions.filter(e=>e.id.get()==="66e9-66f1-570a-193e4d8a654")
-        //console.log("test", testList[0].name.get());
+        
         this.LightControl(Positions);
         this.StoresControl(Positions);
         this.TempControl(Positions);
@@ -111,7 +110,7 @@ class SpinalMain {
         const PosList = await Promise.all(promises);
         await utils.BindPositionsToGrpDALI(PosList);
         console.log("done binding light control");
-        FileSystem._disp = true
+        
 }
 
 public async StoresControl(Positions: SpinalNodeRef[]) {
